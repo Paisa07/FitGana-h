@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitGana</title>
+
+<style>
+body {
+    background-color: #1E90FF; /* Azul */
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+}
+
+button {
+    background-color: #32CD32; /* Verde */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.card {
+    background: white;
+    color: black;
+    margin: 10px auto;
+    padding: 15px;
+    width: 250px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>FitGana</h1>
+
+<h2 id="puntos">Puntos: 0</h2>
+
+<h3>Ejercicios</h3>
+
+<div class="card">
+    <p>Flexiones (+10 puntos)</p>
+    <button onclick="completarEjercicio(10)">Completar</button>
+</div>
+
+<div class="card">
+    <p>Sentadillas (+10 puntos)</p>
+    <button onclick="completarEjercicio(10)">Completar</button>
+</div>
+
+<h3>Recompensas</h3>
+
+<div class="card">
+    <p>Servicio VIP (50 puntos)</p>
+    <button onclick="canjearRecompensa(50)">Canjear</button>
+</div>
+
+<div class="card">
+    <p>Descuento en productos (30 puntos)</p>
+    <button onclick="canjearRecompensa(30)">Canjear</button>
+</div>
+
+<script>
+let puntos = 0;
+
+function completarEjercicio(valor) {
+    puntos += valor;
+    actualizarPuntos();
+}
+
+function actualizarPuntos() {
+    document.getElementById("puntos").innerText =
+        "Puntos: " + puntos;
+}
+
+function canjearRecompensa(costo) {
+    if (puntos >= costo) {
+        puntos -= costo;
+        alert("¡Recompensa canjeada con éxito!");
+        actualizarPuntos();
+    } else {
+        alert("No tienes suficientes puntos.");
+    }
+}
+</script>
+
+</body>
+</html>
